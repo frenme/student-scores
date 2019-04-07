@@ -1,0 +1,1 @@
+Math course table from the UCI Student Performance data set, 395 rows. Cortez and Silva, 2008, Using data mining to predict secondary school student performance. Nine columns are kept and their names are in lower case.
