@@ -5,7 +5,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
-from grades import drop_missing_target, load_students, rmse
+from grades import baseline_rmse, drop_missing_target, load_students, rmse
 
 
 class GradeTest(unittest.TestCase):
@@ -18,6 +18,8 @@ class GradeTest(unittest.TestCase):
         leaked = rmse(frame, 1, True)
         self.assertTrue(leaked < 2.5)
         self.assertTrue(leaked < plain)
+        base = baseline_rmse(frame, 1)
+        self.assertTrue(base > leaked)
 
 
 if __name__ == "__main__":
