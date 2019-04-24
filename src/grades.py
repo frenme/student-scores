@@ -11,10 +11,18 @@ def drop_missing_target(frame):
     return frame.dropna(subset=["g3"]).copy()
 
 
-def rmse(frame, seed, with_grades):
-    columns = ["age", "studytime", "failures", "absences"]
+BASE_COLUMNS = ["age", "studytime", "failures", "absences"]
+GRADE_COLUMNS = ["g1", "g2"]
+
+
+def feature_columns(with_grades):
     if with_grades:
-        columns = columns + ["g1", "g2"]
+        return BASE_COLUMNS + GRADE_COLUMNS
+    return list(BASE_COLUMNS)
+
+
+def rmse(frame, seed, with_grades):
+    columns = feature_columns(with_grades)
     clean = drop_missing_target(frame)
     x = clean[columns].values
     y = clean["g3"].values
