@@ -52,3 +52,10 @@ def baseline_rmse(frame, seed):
 def correlations(frame):
     clean = drop_missing_target(frame)
     return clean[["studytime", "failures", "absences", "g3"]].corr()
+
+
+def split_xy(frame, columns, seed):
+    clean = drop_missing_target(frame)
+    x = clean[columns].values
+    y = clean["g3"].values
+    return train_test_split(x, y, test_size=0.25, random_state=seed)
