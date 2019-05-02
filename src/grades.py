@@ -23,10 +23,7 @@ def feature_columns(with_grades):
 
 def rmse(frame, seed, with_grades):
     columns = feature_columns(with_grades)
-    clean = drop_missing_target(frame)
-    x = clean[columns].values
-    y = clean["g3"].values
-    x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.25, random_state=seed)
+    x_train, x_test, y_train, y_test = split_xy(frame, columns, seed)
     model = LinearRegression()
     model.fit(x_train, y_train)
     pred = model.predict(x_test)
