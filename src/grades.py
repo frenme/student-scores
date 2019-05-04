@@ -56,3 +56,9 @@ def split_xy(frame, columns, seed):
     x = clean[columns].values
     y = clean["g3"].values
     return train_test_split(x, y, test_size=0.25, random_state=seed)
+
+
+def fit_predict(frame, seed, with_grades, model):
+    x_train, x_test, y_train, y_test = split_xy(frame, feature_columns(with_grades), seed)
+    model.fit(x_train, y_train)
+    return y_test, model.predict(x_test)
