@@ -22,13 +22,8 @@ def feature_columns(with_grades):
 
 
 def rmse(frame, seed, with_grades):
-    columns = feature_columns(with_grades)
-    x_train, x_test, y_train, y_test = split_xy(frame, columns, seed)
-    model = LinearRegression()
-    model.fit(x_train, y_train)
-    pred = model.predict(x_test)
-    err = ((pred - y_test) ** 2).mean() ** 0.5
-    return float(err)
+    y_test, pred = fit_predict(frame, seed, with_grades, LinearRegression())
+    return error_rmse(y_test, pred)
 
 
 def baseline_rmse(frame, seed):
@@ -62,3 +57,7 @@ def fit_predict(frame, seed, with_grades, model):
     x_train, x_test, y_train, y_test = split_xy(frame, feature_columns(with_grades), seed)
     model.fit(x_train, y_train)
     return y_test, model.predict(x_test)
+
+
+def error_rmse(actual, pred):
+    return float(((pred - actual) ** 2).mean() ** 0.5)
