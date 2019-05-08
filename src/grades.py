@@ -61,3 +61,8 @@ def fit_predict(frame, seed, with_grades, model):
 
 def error_rmse(actual, pred):
     return float(((pred - actual) ** 2).mean() ** 0.5)
+
+
+def mae(frame, seed, with_grades):
+    y_test, pred = fit_predict(frame, seed, with_grades, LinearRegression())
+    return float(abs(pred - y_test).mean())
