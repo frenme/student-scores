@@ -66,3 +66,11 @@ def error_rmse(actual, pred):
 def mae(frame, seed, with_grades):
     y_test, pred = fit_predict(frame, seed, with_grades, LinearRegression())
     return float(abs(pred - y_test).mean())
+
+
+def r2(frame, seed, with_grades):
+    y_test, pred = fit_predict(frame, seed, with_grades, LinearRegression())
+    spread = ((y_test - y_test.mean()) ** 2).sum()
+    if spread == 0:
+        return 0.0
+    return float(1.0 - ((y_test - pred) ** 2).sum() / spread)
