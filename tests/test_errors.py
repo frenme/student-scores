@@ -18,3 +18,9 @@ class ErrorTest(unittest.TestCase):
         import numpy
         values = numpy.array([1.0, 2.0, 3.0])
         self.assertEqual(0.0, grades.error_rmse(values, values))
+
+    def test_r2_with_grades_is_high(self):
+        self.assertTrue(grades.r2(FRAME, 1, True) > 0.7)
+
+    def test_r2_is_not_above_one(self):
+        self.assertTrue(grades.r2(FRAME, 1, False) <= 1.0)
