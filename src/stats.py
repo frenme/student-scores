@@ -1,0 +1,6 @@
+from grades import drop_missing_target
+
+
+def group_means(frame, column):
+    clean = drop_missing_target(frame)
+    return clean.groupby(column)["g3"].mean()
