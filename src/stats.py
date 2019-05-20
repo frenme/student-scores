@@ -9,3 +9,15 @@ def group_means(frame, column):
 def summary(frame):
     columns = ["age", "studytime", "failures", "absences", "g1", "g2", "g3"]
     return frame[columns].describe()
+
+
+def band(score):
+    if score >= 16:
+        return "A"
+    if score >= 14:
+        return "B"
+    if score >= 12:
+        return "C"
+    if score >= 10:
+        return "D"
+    return "F"
