@@ -25,3 +25,16 @@ class SummaryTest(unittest.TestCase):
 
     def test_has_mean_row(self):
         self.assertTrue(stats.summary(FRAME).loc["mean", "g3"] > 0)
+
+
+class BandTest(unittest.TestCase):
+    def test_edges(self):
+        self.assertEqual("A", stats.band(16))
+        self.assertEqual("B", stats.band(15))
+        self.assertEqual("B", stats.band(14))
+        self.assertEqual("C", stats.band(13))
+        self.assertEqual("C", stats.band(12))
+        self.assertEqual("D", stats.band(11))
+        self.assertEqual("D", stats.band(10))
+        self.assertEqual("F", stats.band(9))
+        self.assertEqual("F", stats.band(0))
