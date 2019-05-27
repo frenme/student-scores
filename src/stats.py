@@ -21,3 +21,9 @@ def band(score):
     if score >= 10:
         return "D"
     return "F"
+
+
+def band_counts(frame):
+    clean = drop_missing_target(frame)
+    counts = clean["g3"].map(band).value_counts()
+    return counts.sort_index()
