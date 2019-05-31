@@ -38,3 +38,13 @@ class BandTest(unittest.TestCase):
         self.assertEqual("D", stats.band(10))
         self.assertEqual("F", stats.band(9))
         self.assertEqual("F", stats.band(0))
+
+
+class BandCountsTest(unittest.TestCase):
+    def test_counts_every_student(self):
+        counts = stats.band_counts(FRAME)
+        self.assertEqual(39, int(counts.sum()))
+
+    def test_index_is_sorted(self):
+        names = list(stats.band_counts(FRAME).index)
+        self.assertEqual(sorted(names), names)
