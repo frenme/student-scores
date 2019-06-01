@@ -27,3 +27,8 @@ def band_counts(frame):
     clean = drop_missing_target(frame)
     counts = clean["g3"].map(band).value_counts()
     return counts.sort_index()
+
+
+def pass_rate(frame):
+    clean = drop_missing_target(frame)
+    return float((clean["g3"] >= 10).mean())
