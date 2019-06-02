@@ -48,3 +48,13 @@ class BandCountsTest(unittest.TestCase):
     def test_index_is_sorted(self):
         names = list(stats.band_counts(FRAME).index)
         self.assertEqual(sorted(names), names)
+
+
+class PassRateTest(unittest.TestCase):
+    def test_matches_count(self):
+        clean = grades.drop_missing_target(FRAME)
+        expected = float((clean["g3"] >= 10).sum()) / len(clean)
+        self.assertAlmostEqual(expected, stats.pass_rate(FRAME))
+
+    def test_is_a_share(self):
+        self.assertTrue(0.0 < stats.pass_rate(FRAME) <= 1.0)
