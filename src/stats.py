@@ -1,3 +1,5 @@
+import pandas
+
 from grades import drop_missing_target
 
 
@@ -32,3 +34,10 @@ def band_counts(frame):
 def pass_rate(frame):
     clean = drop_missing_target(frame)
     return float((clean["g3"] >= 10).mean())
+
+
+def absence_buckets(frame):
+    clean = drop_missing_target(frame)
+    labels = ["none", "few", "some", "many"]
+    groups = pandas.cut(clean["absences"], [-1, 0, 5, 10, 1000], labels=labels)
+    return clean.groupby(groups)["g3"].mean()
