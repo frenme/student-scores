@@ -41,3 +41,8 @@ def absence_buckets(frame):
     labels = ["none", "few", "some", "many"]
     groups = pandas.cut(clean["absences"], [-1, 0, 5, 10, 1000], labels=labels)
     return clean.groupby(groups)["g3"].mean()
+
+
+def school_gap(frame):
+    means = group_means(frame, "school")
+    return float(means["GP"] - means["MS"])
