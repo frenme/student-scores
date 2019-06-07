@@ -58,3 +58,13 @@ class PassRateTest(unittest.TestCase):
 
     def test_is_a_share(self):
         self.assertTrue(0.0 < stats.pass_rate(FRAME) <= 1.0)
+
+
+class AbsenceBucketsTest(unittest.TestCase):
+    def test_labels(self):
+        buckets = stats.absence_buckets(FRAME)
+        self.assertEqual(["none", "few", "some", "many"], list(buckets.index))
+
+    def test_values_are_grades(self):
+        for value in stats.absence_buckets(FRAME):
+            self.assertTrue(0.0 <= value <= 20.0)
