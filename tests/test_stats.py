@@ -68,3 +68,9 @@ class AbsenceBucketsTest(unittest.TestCase):
     def test_values_are_grades(self):
         for value in stats.absence_buckets(FRAME):
             self.assertTrue(0.0 <= value <= 20.0)
+
+
+class SchoolGapTest(unittest.TestCase):
+    def test_matches_means(self):
+        means = stats.group_means(FRAME, "school")
+        self.assertAlmostEqual(means["GP"] - means["MS"], stats.school_gap(FRAME))
