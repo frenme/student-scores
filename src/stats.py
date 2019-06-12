@@ -46,3 +46,7 @@ def absence_buckets(frame):
 def school_gap(frame):
     means = group_means(frame, "school")
     return float(means["GP"] - means["MS"])
+
+
+def only_sex(frame, sex):
+    return frame[frame["sex"] == sex].copy()
