@@ -74,3 +74,13 @@ class SchoolGapTest(unittest.TestCase):
     def test_matches_means(self):
         means = stats.group_means(FRAME, "school")
         self.assertAlmostEqual(means["GP"] - means["MS"], stats.school_gap(FRAME))
+
+
+class SexFilterTest(unittest.TestCase):
+    def test_keeps_only_one_sex(self):
+        girls = stats.only_sex(FRAME, "F")
+        self.assertTrue((girls["sex"] == "F").all())
+
+    def test_parts_add_up(self):
+        total = len(stats.only_sex(FRAME, "F")) + len(stats.only_sex(FRAME, "M"))
+        self.assertEqual(len(FRAME), total)
