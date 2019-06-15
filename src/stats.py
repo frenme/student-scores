@@ -50,3 +50,7 @@ def school_gap(frame):
 
 def only_sex(frame, sex):
     return frame[frame["sex"] == sex].copy()
+
+
+def age_between(frame, low, high):
+    return frame[(frame["age"] >= low) & (frame["age"] <= high)].copy()
