@@ -84,3 +84,13 @@ class SexFilterTest(unittest.TestCase):
     def test_parts_add_up(self):
         total = len(stats.only_sex(FRAME, "F")) + len(stats.only_sex(FRAME, "M"))
         self.assertEqual(len(FRAME), total)
+
+
+class AgeFilterTest(unittest.TestCase):
+    def test_keeps_range(self):
+        part = stats.age_between(FRAME, 16, 17)
+        self.assertEqual(16, len(part))
+        self.assertEqual([16, 17], sorted(set(part["age"])))
+
+    def test_empty_range(self):
+        self.assertEqual(0, len(stats.age_between(FRAME, 30, 40)))
