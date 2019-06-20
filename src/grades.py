@@ -74,3 +74,12 @@ def r2(frame, seed, with_grades):
     if spread == 0:
         return 0.0
     return float(1.0 - ((y_test - pred) ** 2).sum() / spread)
+
+
+REQUIRED_COLUMNS = ["school", "sex", "age", "studytime", "failures", "absences", "g1", "g2", "g3"]
+
+
+def check_columns(frame):
+    missing = [name for name in REQUIRED_COLUMNS if name not in frame.columns]
+    if missing:
+        raise ValueError("missing columns: %s" % ", ".join(missing))
