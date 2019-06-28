@@ -4,7 +4,9 @@ from sklearn.model_selection import train_test_split
 
 
 def load_students(path):
-    return pandas.read_csv(path)
+    frame = pandas.read_csv(path)
+    check_columns(frame)
+    return frame
 
 
 def drop_missing_target(frame):
