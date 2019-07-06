@@ -20,3 +20,15 @@ class BuildTest(unittest.TestCase):
         table = features.build_features(FRAME, False)
         self.assertIn("school_GP", table.columns)
         self.assertIn("sex_M", table.columns)
+
+
+class StandardizeTest(unittest.TestCase):
+    def test_mean_is_zero(self):
+        scaled = features.standardize(features.build_features(FRAME, True))
+        self.assertTrue((scaled.mean().abs() < 1e-9).all())
+
+    def test_constant_column_stays_finite(self):
+        table = features.build_features(FRAME, False)
+        table["same"] = 5.0
+        scaled = features.standardize(table)
+        self.assertTrue((scaled["same"] == 0.0).all())
