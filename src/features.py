@@ -13,3 +13,9 @@ def build_features(frame, with_grades):
 def standardize(table):
     spread = table.std(ddof=0).replace(0, 1.0)
     return (table - table.mean()) / spread
+
+
+def add_absences_squared(table):
+    result = table.copy()
+    result["absences_sq"] = result["absences"] ** 2
+    return result
