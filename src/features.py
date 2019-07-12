@@ -19,3 +19,9 @@ def add_absences_squared(table):
     result = table.copy()
     result["absences_sq"] = result["absences"] ** 2
     return result
+
+
+def add_interactions(table):
+    result = table.copy()
+    result["study_failures"] = result["studytime"] * result["failures"]
+    return result
