@@ -32,3 +32,14 @@ class StandardizeTest(unittest.TestCase):
         table["same"] = 5.0
         scaled = features.standardize(table)
         self.assertTrue((scaled["same"] == 0.0).all())
+
+
+class SquaredTest(unittest.TestCase):
+    def test_adds_square(self):
+        table = features.add_absences_squared(features.build_features(FRAME, False))
+        self.assertTrue((table["absences_sq"] == table["absences"] ** 2).all())
+
+    def test_keeps_input_unchanged(self):
+        table = features.build_features(FRAME, False)
+        features.add_absences_squared(table)
+        self.assertNotIn("absences_sq", table.columns)
