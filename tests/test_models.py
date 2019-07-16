@@ -15,3 +15,11 @@ class RidgeTest(unittest.TestCase):
 
     def test_is_not_negative(self):
         self.assertTrue(models.ridge_rmse(FRAME, 2, False, 1.0) >= 0.0)
+
+
+class TreeTest(unittest.TestCase):
+    def test_is_not_negative(self):
+        self.assertTrue(models.tree_rmse(FRAME, 1, True) >= 0.0)
+
+    def test_same_seed_same_result(self):
+        self.assertEqual(models.tree_rmse(FRAME, 3, False), models.tree_rmse(FRAME, 3, False))
