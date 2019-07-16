@@ -43,3 +43,9 @@ class SquaredTest(unittest.TestCase):
         table = features.build_features(FRAME, False)
         features.add_absences_squared(table)
         self.assertNotIn("absences_sq", table.columns)
+
+
+class InteractionTest(unittest.TestCase):
+    def test_adds_product(self):
+        table = features.add_interactions(features.build_features(FRAME, False))
+        self.assertTrue((table["study_failures"] == table["studytime"] * table["failures"]).all())
