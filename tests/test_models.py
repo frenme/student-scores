@@ -23,3 +23,11 @@ class TreeTest(unittest.TestCase):
 
     def test_same_seed_same_result(self):
         self.assertEqual(models.tree_rmse(FRAME, 3, False), models.tree_rmse(FRAME, 3, False))
+
+
+class ForestTest(unittest.TestCase):
+    def test_same_seed_same_result(self):
+        self.assertEqual(models.forest_rmse(FRAME, 2, True), models.forest_rmse(FRAME, 2, True))
+
+    def test_is_not_negative(self):
+        self.assertTrue(models.forest_rmse(FRAME, 2, False) >= 0.0)
