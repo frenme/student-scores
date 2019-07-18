@@ -1,8 +1,9 @@
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.linear_model import Ridge
+from sklearn.linear_model import LinearRegression, Ridge
+from sklearn.model_selection import KFold
 from sklearn.tree import DecisionTreeRegressor
 
-from grades import error_rmse, fit_predict
+from grades import drop_missing_target, error_rmse, feature_columns, fit_predict
 
 
 def ridge_rmse(frame, seed, with_grades, alpha):
@@ -20,3 +21,15 @@ def forest_rmse(frame, seed, with_grades):
     model = RandomForestRegressor(n_estimators=20, random_state=seed)
     y_test, pred = fit_predict(frame, seed, with_grades, model)
     return error_rmse(y_test, pred)
+
+
+def kfold_rmse(frame, with_grades, folds, seed):
+    clean = drop_missing_target(frame)
+    x = clean[feature_columns(with_grades)].values
+    y = clean["g3"].values
+    scores = []
+    for train, test in KFold(n_splits=folds, shuffle=True, random_state=seed).split(x):
+        model = LinearRegression()
+        model.fit(x[train], y[train])
+        scores.append(error_rmse(y[test], model.predict(x[test])))
+    return scores
