@@ -31,3 +31,12 @@ class ForestTest(unittest.TestCase):
 
     def test_is_not_negative(self):
         self.assertTrue(models.forest_rmse(FRAME, 2, False) >= 0.0)
+
+
+class KFoldTest(unittest.TestCase):
+    def test_one_score_per_fold(self):
+        self.assertEqual(5, len(models.kfold_rmse(FRAME, True, 5, 1)))
+
+    def test_scores_are_not_negative(self):
+        for score in models.kfold_rmse(FRAME, False, 3, 1):
+            self.assertTrue(score >= 0.0)
