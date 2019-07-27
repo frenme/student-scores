@@ -33,3 +33,12 @@ def kfold_rmse(frame, with_grades, folds, seed):
         model.fit(x[train], y[train])
         scores.append(error_rmse(y[test], model.predict(x[test])))
     return scores
+
+
+def compare_models(frame, seed, with_grades):
+    return {
+        "linear": error_rmse(*fit_predict(frame, seed, with_grades, LinearRegression())),
+        "ridge": ridge_rmse(frame, seed, with_grades, 1.0),
+        "tree": tree_rmse(frame, seed, with_grades),
+        "forest": forest_rmse(frame, seed, with_grades),
+    }
