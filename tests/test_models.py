@@ -40,3 +40,13 @@ class KFoldTest(unittest.TestCase):
     def test_scores_are_not_negative(self):
         for score in models.kfold_rmse(FRAME, False, 3, 1):
             self.assertTrue(score >= 0.0)
+
+
+class CompareTest(unittest.TestCase):
+    def test_has_all_models(self):
+        scores = models.compare_models(FRAME, 1, True)
+        self.assertEqual(["forest", "linear", "ridge", "tree"], sorted(scores))
+
+    def test_linear_matches_rmse(self):
+        scores = models.compare_models(FRAME, 1, False)
+        self.assertAlmostEqual(grades.rmse(FRAME, 1, False), scores["linear"])
