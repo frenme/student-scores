@@ -42,3 +42,8 @@ def compare_models(frame, seed, with_grades):
         "tree": tree_rmse(frame, seed, with_grades),
         "forest": forest_rmse(frame, seed, with_grades),
     }
+
+
+def best_model(frame, seed, with_grades):
+    scores = compare_models(frame, seed, with_grades)
+    return min(scores, key=scores.get)
