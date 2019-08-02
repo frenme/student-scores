@@ -50,3 +50,10 @@ class CompareTest(unittest.TestCase):
     def test_linear_matches_rmse(self):
         scores = models.compare_models(FRAME, 1, False)
         self.assertAlmostEqual(grades.rmse(FRAME, 1, False), scores["linear"])
+
+
+class BestModelTest(unittest.TestCase):
+    def test_name_has_lowest_score(self):
+        scores = models.compare_models(FRAME, 1, True)
+        name = models.best_model(FRAME, 1, True)
+        self.assertEqual(min(scores.values()), scores[name])
