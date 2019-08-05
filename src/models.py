@@ -47,3 +47,8 @@ def compare_models(frame, seed, with_grades):
 def best_model(frame, seed, with_grades):
     scores = compare_models(frame, seed, with_grades)
     return min(scores, key=scores.get)
+
+
+def residuals(frame, seed, with_grades):
+    y_test, pred = fit_predict(frame, seed, with_grades, LinearRegression())
+    return y_test - pred
