@@ -57,3 +57,11 @@ class BestModelTest(unittest.TestCase):
         scores = models.compare_models(FRAME, 1, True)
         name = models.best_model(FRAME, 1, True)
         self.assertEqual(min(scores.values()), scores[name])
+
+
+class ResidualTest(unittest.TestCase):
+    def test_one_value_per_test_row(self):
+        self.assertEqual(10, len(models.residuals(FRAME, 1, False)))
+
+    def test_leaked_grades_leave_small_errors(self):
+        self.assertTrue(abs(models.residuals(FRAME, 1, True)).max() < 0.5)
