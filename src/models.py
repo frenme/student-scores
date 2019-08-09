@@ -52,3 +52,8 @@ def best_model(frame, seed, with_grades):
 def residuals(frame, seed, with_grades):
     y_test, pred = fit_predict(frame, seed, with_grades, LinearRegression())
     return y_test - pred
+
+
+def largest_errors(frame, seed, with_grades, count):
+    values = [float(abs(value)) for value in residuals(frame, seed, with_grades)]
+    return sorted(values, reverse=True)[:count]
