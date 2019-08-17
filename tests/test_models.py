@@ -65,3 +65,13 @@ class ResidualTest(unittest.TestCase):
 
     def test_leaked_grades_leave_small_errors(self):
         self.assertTrue(abs(models.residuals(FRAME, 1, True)).max() < 0.5)
+
+
+class LargestErrorsTest(unittest.TestCase):
+    def test_sorted_from_largest(self):
+        errors = models.largest_errors(FRAME, 1, False, 3)
+        self.assertEqual(3, len(errors))
+        self.assertEqual(sorted(errors, reverse=True), errors)
+
+    def test_count_above_rows(self):
+        self.assertEqual(10, len(models.largest_errors(FRAME, 1, False, 50)))
