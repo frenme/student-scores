@@ -57,3 +57,11 @@ def residuals(frame, seed, with_grades):
 def largest_errors(frame, seed, with_grades, count):
     values = [float(abs(value)) for value in residuals(frame, seed, with_grades)]
     return sorted(values, reverse=True)[:count]
+
+
+def forest_importances(frame, seed, with_grades):
+    clean = drop_missing_target(frame)
+    columns = feature_columns(with_grades)
+    model = RandomForestRegressor(n_estimators=20, random_state=seed)
+    model.fit(clean[columns].values, clean["g3"].values)
+    return dict(zip(columns, [float(value) for value in model.feature_importances_]))
