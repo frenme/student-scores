@@ -85,3 +85,11 @@ def check_columns(frame):
     missing = [name for name in REQUIRED_COLUMNS if name not in frame.columns]
     if missing:
         raise ValueError("missing columns: %s" % ", ".join(missing))
+
+
+def linear_coefficients(frame, with_grades):
+    clean = drop_missing_target(frame)
+    columns = feature_columns(with_grades)
+    model = LinearRegression()
+    model.fit(clean[columns].values, clean["g3"].values)
+    return pandas.Series(model.coef_, index=columns)
