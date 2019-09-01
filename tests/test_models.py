@@ -75,3 +75,13 @@ class LargestErrorsTest(unittest.TestCase):
 
     def test_count_above_rows(self):
         self.assertEqual(10, len(models.largest_errors(FRAME, 1, False, 50)))
+
+
+class ImportanceTest(unittest.TestCase):
+    def test_sums_to_one(self):
+        found = models.forest_importances(FRAME, 1, True)
+        self.assertAlmostEqual(1.0, sum(found.values()), places=6)
+
+    def test_names_match_columns(self):
+        found = models.forest_importances(FRAME, 1, False)
+        self.assertEqual(sorted(grades.feature_columns(False)), sorted(found))
