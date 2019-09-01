@@ -17,3 +17,13 @@ class FitTest(unittest.TestCase):
     def test_leaked_grades_predict_well(self):
         actual, pred = grades.fit_predict(FRAME, 1, True, LinearRegression())
         self.assertTrue(abs(actual - pred).max() < 0.5)
+
+
+class CoefficientTest(unittest.TestCase):
+    def test_index_matches_columns(self):
+        found = grades.linear_coefficients(FRAME, True)
+        self.assertEqual(grades.feature_columns(True), list(found.index))
+
+    def test_second_grade_matters_most(self):
+        found = grades.linear_coefficients(FRAME, True)
+        self.assertTrue(abs(found["g2"]) > abs(found["age"]))
