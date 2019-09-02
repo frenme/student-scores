@@ -93,3 +93,12 @@ def linear_coefficients(frame, with_grades):
     model = LinearRegression()
     model.fit(clean[columns].values, clean["g3"].values)
     return pandas.Series(model.coef_, index=columns)
+
+
+def predict_student(frame, values, with_grades):
+    clean = drop_missing_target(frame)
+    columns = feature_columns(with_grades)
+    model = LinearRegression()
+    model.fit(clean[columns].values, clean["g3"].values)
+    row = [[values[name] for name in columns]]
+    return float(model.predict(row)[0])
