@@ -27,3 +27,13 @@ class CoefficientTest(unittest.TestCase):
     def test_second_grade_matters_most(self):
         found = grades.linear_coefficients(FRAME, True)
         self.assertTrue(abs(found["g2"]) > abs(found["age"]))
+
+
+class PredictTest(unittest.TestCase):
+    def test_prediction_follows_grades(self):
+        values = {"age": 16, "studytime": 2, "failures": 0, "absences": 3, "g1": 14, "g2": 15}
+        self.assertTrue(12.0 < grades.predict_student(FRAME, values, True) < 16.0)
+
+    def test_missing_value_fails(self):
+        with self.assertRaises(KeyError):
+            grades.predict_student(FRAME, {"age": 16}, False)
