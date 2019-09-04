@@ -102,3 +102,7 @@ def predict_student(frame, values, with_grades):
     model.fit(clean[columns].values, clean["g3"].values)
     row = [[values[name] for name in columns]]
     return float(model.predict(row)[0])
+
+
+def clip_grade(value):
+    return min(20.0, max(0.0, float(value)))
