@@ -106,3 +106,7 @@ def predict_student(frame, values, with_grades):
 
 def clip_grade(value):
     return min(20.0, max(0.0, float(value)))
+
+
+def round_grade(value):
+    return int(clip_grade(value) + 0.5)
