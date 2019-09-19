@@ -13,3 +13,9 @@ class ClipTest(unittest.TestCase):
 
     def test_keeps_inside_values(self):
         self.assertEqual(12.5, grades.clip_grade(12.5))
+
+    def test_rounding(self):
+        self.assertEqual(12, grades.round_grade(12.4))
+        self.assertEqual(13, grades.round_grade(12.5))
+        self.assertEqual(20, grades.round_grade(25))
+        self.assertEqual(0, grades.round_grade(-1))
