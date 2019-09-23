@@ -17,3 +17,12 @@ class ReportTest(unittest.TestCase):
 
     def test_has_pass_rate(self):
         self.assertIn("pass rate", report.build_report(FRAME))
+
+    def test_has_model_lines(self):
+        text = report.build_report(FRAME)
+        self.assertIn("baseline rmse", text)
+        self.assertIn("linear rmse with grades", text)
+
+    def test_model_lines_are_last(self):
+        lines = report.build_report(FRAME).split("\n")
+        self.assertTrue(lines[-1].startswith("linear rmse with grades"))
