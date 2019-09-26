@@ -26,3 +26,8 @@ class ReportTest(unittest.TestCase):
     def test_model_lines_are_last(self):
         lines = report.build_report(FRAME).split("\n")
         self.assertTrue(lines[-1].startswith("linear rmse with grades"))
+
+    def test_has_school_lines(self):
+        text = report.build_report(FRAME)
+        self.assertIn("school GP mean", text)
+        self.assertIn("school MS mean", text)
