@@ -26,3 +26,8 @@ class PlotTest(unittest.TestCase):
         path = os.path.join(self.folder, "scatter.png")
         plots.plot_first_and_last(FRAME, path)
         self.assertTrue(os.path.getsize(path) > 0)
+
+    def test_bands(self):
+        path = os.path.join(self.folder, "bands.png")
+        plots.plot_bands(FRAME, path)
+        self.assertTrue(os.path.getsize(path) > 0)
