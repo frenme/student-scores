@@ -5,6 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from grades import drop_missing_target
+from models import residuals
 from stats import band_counts
 
 
@@ -34,5 +35,14 @@ def plot_bands(frame, path):
     plt.bar(range(len(counts)), counts.values)
     plt.xticks(range(len(counts)), list(counts.index))
     plt.ylabel("students")
+    figure.savefig(path)
+    plt.close(figure)
+
+
+def plot_residuals(frame, path):
+    values = residuals(frame, 1, False)
+    figure = plt.figure()
+    plt.bar(range(len(values)), values)
+    plt.ylabel("error")
     figure.savefig(path)
     plt.close(figure)
