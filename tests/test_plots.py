@@ -31,3 +31,8 @@ class PlotTest(unittest.TestCase):
         path = os.path.join(self.folder, "bands.png")
         plots.plot_bands(FRAME, path)
         self.assertTrue(os.path.getsize(path) > 0)
+
+    def test_residuals(self):
+        path = os.path.join(self.folder, "residuals.png")
+        plots.plot_residuals(FRAME, path)
+        self.assertTrue(os.path.getsize(path) > 0)
