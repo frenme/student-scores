@@ -110,3 +110,18 @@ def clip_grade(value):
 
 def round_grade(value):
     return int(clip_grade(value) + 0.5)
+
+
+def check_ranges(frame):
+    problems = []
+    if (frame["age"] < 15).any() or (frame["age"] > 22).any():
+        problems.append("age")
+    if (frame["studytime"] < 1).any() or (frame["studytime"] > 4).any():
+        problems.append("studytime")
+    if (frame["absences"] < 0).any():
+        problems.append("absences")
+    for name in ("g1", "g2", "g3"):
+        values = frame[name].dropna()
+        if (values < 0).any() or (values > 20).any():
+            problems.append(name)
+    return problems
