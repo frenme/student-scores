@@ -28,3 +28,14 @@ class LoaderTest(unittest.TestCase):
                 grades.load_students(handle.name)
         finally:
             os.remove(handle.name)
+
+
+class RangeTest(unittest.TestCase):
+    def test_sample_is_clean(self):
+        self.assertEqual([], grades.check_ranges(FRAME))
+
+    def test_finds_bad_age_and_grade(self):
+        frame = FRAME.copy()
+        frame.loc[0, "age"] = 30
+        frame.loc[1, "g2"] = 25
+        self.assertEqual(["age", "g2"], grades.check_ranges(frame))
