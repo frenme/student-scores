@@ -39,3 +39,12 @@ class RangeTest(unittest.TestCase):
         frame.loc[0, "age"] = 30
         frame.loc[1, "g2"] = 25
         self.assertEqual(["age", "g2"], grades.check_ranges(frame))
+
+
+class DuplicateTest(unittest.TestCase):
+    def test_matches_drop_duplicates(self):
+        expected = len(FRAME) - len(FRAME.drop_duplicates())
+        self.assertEqual(expected, grades.duplicate_rows(FRAME))
+
+    def test_unique_table_has_none(self):
+        self.assertEqual(0, grades.duplicate_rows(FRAME.drop_duplicates()))
