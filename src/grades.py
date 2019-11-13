@@ -125,3 +125,7 @@ def check_ranges(frame):
         if (values < 0).any() or (values > 20).any():
             problems.append(name)
     return problems
+
+
+def duplicate_rows(frame):
+    return int(frame.duplicated().sum())
