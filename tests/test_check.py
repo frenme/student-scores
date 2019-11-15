@@ -6,6 +6,8 @@ import context
 import grades
 
 FRAME = grades.load_students(context.DATA)
+BLANK = FRAME.copy()
+BLANK.loc[3, "g3"] = None
 
 
 class CheckColumnsTest(unittest.TestCase):
@@ -48,3 +50,10 @@ class DuplicateTest(unittest.TestCase):
 
     def test_unique_table_has_none(self):
         self.assertEqual(0, grades.duplicate_rows(FRAME.drop_duplicates()))
+
+
+class MissingTest(unittest.TestCase):
+    def test_only_final_grade_is_missing(self):
+        counts = grades.missing_counts(BLANK)
+        self.assertEqual(1, int(counts["g3"]))
+        self.assertEqual(0, int(counts["g1"]))
