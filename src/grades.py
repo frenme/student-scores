@@ -129,3 +129,7 @@ def check_ranges(frame):
 
 def duplicate_rows(frame):
     return int(frame.duplicated().sum())
+
+
+def missing_counts(frame):
+    return frame.isnull().sum()
