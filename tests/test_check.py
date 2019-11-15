@@ -48,3 +48,10 @@ class DuplicateTest(unittest.TestCase):
 
     def test_unique_table_has_none(self):
         self.assertEqual(0, grades.duplicate_rows(FRAME.drop_duplicates()))
+
+
+class MissingTest(unittest.TestCase):
+    def test_only_final_grade_is_missing(self):
+        counts = grades.missing_counts(FRAME)
+        self.assertEqual(1, int(counts["g3"]))
+        self.assertEqual(0, int(counts["g1"]))
