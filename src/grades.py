@@ -133,3 +133,9 @@ def duplicate_rows(frame):
 
 def missing_counts(frame):
     return frame.isnull().sum()
+
+
+def fill_with_median(frame, column):
+    result = frame.copy()
+    result[column] = result[column].fillna(result[column].median())
+    return result

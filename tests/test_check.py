@@ -57,3 +57,14 @@ class MissingTest(unittest.TestCase):
         counts = grades.missing_counts(BLANK)
         self.assertEqual(1, int(counts["g3"]))
         self.assertEqual(0, int(counts["g1"]))
+
+
+class FillTest(unittest.TestCase):
+    def test_fills_missing_grade(self):
+        filled = grades.fill_with_median(BLANK, "g3")
+        self.assertEqual(0, int(filled["g3"].isnull().sum()))
+        self.assertEqual(BLANK["g3"].median(), filled.loc[3, "g3"])
+
+    def test_keeps_input_unchanged(self):
+        grades.fill_with_median(BLANK, "g3")
+        self.assertEqual(1, int(BLANK["g3"].isnull().sum()))
