@@ -54,3 +54,7 @@ def only_sex(frame, sex):
 
 def age_between(frame, low, high):
     return frame[(frame["age"] >= low) & (frame["age"] <= high)].copy()
+
+
+def flag_absences(frame, limit):
+    return frame["absences"] > limit
