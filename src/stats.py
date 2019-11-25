@@ -58,3 +58,9 @@ def age_between(frame, low, high):
 
 def flag_absences(frame, limit):
     return frame["absences"] > limit
+
+
+def with_ids(frame):
+    result = frame.copy()
+    result["id"] = ["s%03d" % (number + 1) for number in range(len(result))]
+    return result
