@@ -94,3 +94,12 @@ class AgeFilterTest(unittest.TestCase):
 
     def test_empty_range(self):
         self.assertEqual(0, len(stats.age_between(FRAME, 30, 40)))
+
+
+class FlagTest(unittest.TestCase):
+    def test_counts_students_over_limit(self):
+        flags = stats.flag_absences(FRAME, 10)
+        self.assertEqual(12, int(flags.sum()))
+
+    def test_high_limit_flags_nobody(self):
+        self.assertEqual(0, int(stats.flag_absences(FRAME, 100).sum()))
