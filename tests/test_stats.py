@@ -103,3 +103,11 @@ class FlagTest(unittest.TestCase):
 
     def test_high_limit_flags_nobody(self):
         self.assertEqual(0, int(stats.flag_absences(FRAME, 100).sum()))
+
+
+class IdTest(unittest.TestCase):
+    def test_ids_are_unique(self):
+        table = stats.with_ids(FRAME)
+        self.assertEqual("s001", table.loc[0, "id"])
+        self.assertEqual("s040", table.loc[39, "id"])
+        self.assertEqual(len(table), len(set(table["id"])))
