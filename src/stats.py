@@ -64,3 +64,10 @@ def with_ids(frame):
     result = frame.copy()
     result["id"] = ["s%03d" % (number + 1) for number in range(len(result))]
     return result
+
+
+def rank_students(frame):
+    clean = drop_missing_target(frame)
+    ranked = clean.sort_values("g3", ascending=False, kind="mergesort").reset_index(drop=True)
+    ranked["rank"] = ranked.index + 1
+    return ranked
