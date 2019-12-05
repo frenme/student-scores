@@ -111,3 +111,14 @@ class IdTest(unittest.TestCase):
         self.assertEqual("s001", table.loc[0, "id"])
         self.assertEqual("s040", table.loc[39, "id"])
         self.assertEqual(len(table), len(set(table["id"])))
+
+
+class RankTest(unittest.TestCase):
+    def test_best_grade_first(self):
+        ranked = stats.rank_students(FRAME)
+        self.assertEqual(1, ranked.loc[0, "rank"])
+        self.assertEqual(ranked["g3"].max(), ranked.loc[0, "g3"])
+
+    def test_grades_do_not_go_up(self):
+        values = list(stats.rank_students(FRAME)["g3"])
+        self.assertEqual(sorted(values, reverse=True), values)
