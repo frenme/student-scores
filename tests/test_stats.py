@@ -122,3 +122,12 @@ class RankTest(unittest.TestCase):
     def test_grades_do_not_go_up(self):
         values = list(stats.rank_students(FRAME)["g3"])
         self.assertEqual(sorted(values, reverse=True), values)
+
+
+class CorrelationTest(unittest.TestCase):
+    def test_grades_come_first(self):
+        found = stats.target_correlations(FRAME)
+        self.assertEqual(["g1", "g2"], sorted(found.index[:2]))
+
+    def test_target_is_not_listed(self):
+        self.assertNotIn("g3", stats.target_correlations(FRAME).index)
