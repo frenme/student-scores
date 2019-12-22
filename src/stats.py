@@ -71,3 +71,9 @@ def rank_students(frame):
     ranked = clean.sort_values("g3", ascending=False, kind="mergesort").reset_index(drop=True)
     ranked["rank"] = ranked.index + 1
     return ranked
+
+
+def target_correlations(frame):
+    clean = drop_missing_target(frame)
+    columns = ["age", "studytime", "failures", "absences", "g1", "g2", "g3"]
+    return clean[columns].corr()["g3"].drop("g3").sort_values(ascending=False)
